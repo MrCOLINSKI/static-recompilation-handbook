@@ -1,0 +1,152 @@
+{
+  "00-overview.md": {
+    "mtime": 1795793627.4054143,
+    "seen": 1795794023.3040586,
+    "ast_hash": "95b5c60d749972e1d8f60e05de47e659",
+    "semantic_hash": "95b5c60d749972e1d8f60e05de47e659"
+  },
+  "01-loading-and-image.md": {
+    "mtime": 1795793637.222616,
+    "seen": 1795794023.3040586,
+    "ast_hash": "291758c5fcf285eb61375878852bdb19",
+    "semantic_hash": "291758c5fcf285eb61375878852bdb19"
+  },
+  "02-code-discovery.md": {
+    "mtime": 1795793647.0929523,
+    "seen": 1795794023.3040586,
+    "ast_hash": "3f77acfbd81ce3329544584ebccbeaa3",
+    "semantic_hash": "3f77acfbd81ce3329544584ebccbeaa3"
+  },
+  "03-decoding-and-semantics.md": {
+    "mtime": 1795793656.3460963,
+    "seen": 1795794023.3040586,
+    "ast_hash": "e0e51302507cef0a8e4622170b238eb1",
+    "semantic_hash": "e0e51302507cef0a8e4622170b238eb1"
+  },
+  "04-ir-and-passes.md": {
+    "mtime": 1795793664.4559906,
+    "seen": 1795794023.3040586,
+    "ast_hash": "8153dcb120bdb4a7d8a71b6e27a31753",
+    "semantic_hash": "8153dcb120bdb4a7d8a71b6e27a31753"
+  },
+  "05-codegen-and-abi.md": {
+    "mtime": 1795793673.7431576,
+    "seen": 1795794023.3040586,
+    "ast_hash": "9a2dc033601f43d16a4c6d963daa27c8",
+    "semantic_hash": "9a2dc033601f43d16a4c6d963daa27c8"
+  },
+  "06-runtime-and-guest-model.md": {
+    "mtime": 1795793683.239269,
+    "seen": 1795794023.3040586,
+    "ast_hash": "db9aab4e54c13cbdb6dd2dd34fecb975",
+    "semantic_hash": "db9aab4e54c13cbdb6dd2dd34fecb975"
+  },
+  "07-floating-point.md": {
+    "mtime": 1795793696.2405035,
+    "seen": 1795794023.3040586,
+    "ast_hash": "d3535e06e18ea51b411b7b0c84e3f946",
+    "semantic_hash": "d3535e06e18ea51b411b7b0c84e3f946"
+  },
+  "08-os-hle.md": {
+    "mtime": 1795793705.6498723,
+    "seen": 1795794023.3040586,
+    "ast_hash": "c073bfaaeace31e050e38611beadfb06",
+    "semantic_hash": "c073bfaaeace31e050e38611beadfb06"
+  },
+  "09-gpu-replay-and-shaders.md": {
+    "mtime": 1795793716.104768,
+    "seen": 1795794023.3040586,
+    "ast_hash": "df3e0b10d851e3139270a476ee4d6686",
+    "semantic_hash": "df3e0b10d851e3139270a476ee4d6686"
+  },
+  "10-hooks-and-mods.md": {
+    "mtime": 1795793722.6161766,
+    "seen": 1795794023.3040586,
+    "ast_hash": "3dfa38aac75287250f855c187998a8fc",
+    "semantic_hash": "3dfa38aac75287250f855c187998a8fc"
+  },
+  "11-caching-and-determinism.md": {
+    "mtime": 1795793729.4744668,
+    "seen": 1795794023.3040586,
+    "ast_hash": "881b38ea72a6b87365e73bfe470c16ee",
+    "semantic_hash": "881b38ea72a6b87365e73bfe470c16ee"
+  },
+  "12-testing.md": {
+    "mtime": 1795793737.5586143,
+    "seen": 1795794023.3040586,
+    "ast_hash": "5eee20f5c3008edf0964a4974bc5f998",
+    "semantic_hash": "5eee20f5c3008edf0964a4974bc5f998"
+  },
+  "13-distribution-and-legal.md": {
+    "mtime": 1795793744.3161962,
+    "seen": 1795794023.3040586,
+    "ast_hash": "ab55f265413c224ec5a033fee4feb5fd",
+    "semantic_hash": "ab55f265413c224ec5a033fee4feb5fd"
+  },
+  "14-replication-checklist.md": {
+    "mtime": 1795793754.5726273,
+    "seen": 1795794023.3040586,
+    "ast_hash": "7ddf9804cfe39c939c2228731151bda3",
+    "semantic_hash": "7ddf9804cfe39c939c2228731151bda3"
+  },
+  "15-code-walkthrough.md": {
+    "mtime": 1795794598.7010868,
+    "seen": 1795794740.1423762,
+    "ast_hash": "64d656d712bf3035d5c33837a9c70482",
+    "semantic_hash": "64d656d712bf3035d5c33837a9c70482"
+  },
+  "graphify-out.v1/.graphify_labels.json": {
+    "mtime": 1795796158.3478198,
+    "seen": 1795796362.498534,
+    "ast_hash": "138d63069d0f457e88f2eec26220c58b",
+    "semantic_hash": "138d63069d0f457e88f2eec26220c58b"
+  },
+  "graphify-out.v1/cache/stat-index.json": {
+    "mtime": 1795796158.3352976,
+    "seen": 1795796362.498534,
+    "ast_hash": "cc338b4e0e96ce5b834582286a448a78",
+    "semantic_hash": "cc338b4e0e96ce5b834582286a448a78"
+  },
+  "graphify-out.v1/graph.json": {
+    "mtime": 1795796158.3493237,
+    "seen": 1795796362.498534,
+    "ast_hash": "f2629991c9abc2451fa2cfdab3b88a7a",
+    "semantic_hash": "f2629991c9abc2451fa2cfdab3b88a7a"
+  },
+  "graphify-out.v1/manifest.json": {
+    "mtime": 1795796158.3493237,
+    "seen": 1795796362.498534,
+    "ast_hash": "b8cf1e2f7a7b85a4b02b5aaf3ff68a4d",
+    "semantic_hash": "b8cf1e2f7a7b85a4b02b5aaf3ff68a4d"
+  },
+  "16-gpu-walkthrough.md": {
+    "mtime": 1795796112.3240452,
+    "seen": 1795796362.498534,
+    "ast_hash": "bd993af259393a8455e7f111aaeb6600",
+    "semantic_hash": "bd993af259393a8455e7f111aaeb6600"
+  },
+  "17-lifter-internals.md": {
+    "mtime": 1795796129.4451253,
+    "seen": 1795796362.498534,
+    "ast_hash": "d22426c40d97809c32ac33563cbf0705",
+    "semantic_hash": "d22426c40d97809c32ac33563cbf0705"
+  },
+  "18-loader-and-host-internals.md": {
+    "mtime": 1795796145.8056917,
+    "seen": 1795796362.498534,
+    "ast_hash": "5b6cae18e19ade0cab900629c8dfaa6e",
+    "semantic_hash": "5b6cae18e19ade0cab900629c8dfaa6e"
+  },
+  "graphify-out.v1/GRAPH_REPORT.md": {
+    "mtime": 1795796158.3463144,
+    "seen": 1795796362.498534,
+    "ast_hash": "313285ea2cfdeb68fc55b1b668ce6d92",
+    "semantic_hash": "313285ea2cfdeb68fc55b1b668ce6d92"
+  },
+  "graphify-out.v1/graph.html": {
+    "mtime": 1795796158.3985932,
+    "seen": 1795796362.498534,
+    "ast_hash": "f1a67dab966c34ad32ee0ee5064a86a0",
+    "semantic_hash": "f1a67dab966c34ad32ee0ee5064a86a0"
+  }
+}
