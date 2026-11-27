@@ -20,6 +20,20 @@ Exactly one of these ids (the backbone; pick the stage where the node mainly bel
 (Document nodes: the stage of the file's main topic; 00 overview, 14 overview, 15 runtime, 16 gpu, 17 semantics,
 18 loading.)
 
+## Required attribute: `project` on EVERY node
+
+Which recompiler the node describes: `reference` (the reference recompiler of files 00-18), the project's short id for
+files 19+ (`n64recomp`, `xenonrecomp`, `ps2recomp`, `rexglue`, `binary_lifters`, ...), or `general` for a concept that
+belongs to no one project (every canonical `concept_*` node is `general`).
+
+## Comparing projects (files 19+)
+
+Each project file describes another recompiler. Link its mechanisms to the canonical concept they solve or replace:
+`implements` when it is the same idea, `alternative_to` when it solves the same problem another way (say how in the
+rationale: e.g. "lifts to C instead of LLVM IR"). Add `problem` nodes for problems the reference recompiler never had
+(MIPS delay slots, big-endian memory, overlays, self-modifying code, 32-bit guest pointers on a 64-bit host, vector
+units...), as canonical ids `concept_<problem>` so several projects can meet on them.
+
 ## Required attribute: `kind` on EVERY node
 
 One of: `document`, `problem`, `mechanism`, `data_structure`, `contract` (an invariant several parts rely on),
@@ -57,14 +71,14 @@ replaced by `_` (e.g. `16_gpu_walkthrough_mirror_sync`). Document node id: the f
 Relations (use the most specific): `feeds_into` (output of A is input of B), `implements` (mechanism/code implements a
 concept), `solves` (mechanism solves problem), `uses` (A uses data structure/tool B), `part_of` (component inside a
 larger one), `depends_on`, `verified_by` (part checked by a test), `rationale_for`, `references`,
-`conceptually_related_to`, `semantically_similar_to` (only for genuinely non-obvious similarity).
+`conceptually_related_to`, `alternative_to` (another project's different solution to the same problem), `semantically_similar_to` (only for genuinely non-obvious similarity).
 Every edge: `confidence` EXTRACTED (explicit in text, confidence_score 1.0) / INFERRED (one of 0.95, 0.85, 0.75, 0.65,
 0.55) / AMBIGUOUS (0.1-0.3). Link every non-document node to its document node with `references` (EXTRACTED), and
 every code_location node to the mechanism it implements.
 
 ## Node fields
 
-`{"id","label","file_type","stage","kind","source_file","source_location","rationale","source_url":null,
+`{"id","label","file_type","stage","kind","project","source_file","source_location","rationale","source_url":null,
 "captured_at":null,"author":null,"contributor":null}`
 - `file_type`: one of `document`, `concept`, `rationale`, `code`, `paper`, `image` (`rationale` for mechanisms,
   contracts, rules; `concept` for components, data structures, tools, metrics; `code` for code_location nodes;

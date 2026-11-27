@@ -16,17 +16,42 @@ STAGES = [  # (id, label) in pipeline order: the backbone and the communities
     ('discovery', '02 Code discovery'), ('semantics', '03 Decoding and instruction semantics'),
     ('ir_passes', '04 Mid IR and passes'), ('codegen', '05 Code generation and ABI'),
     ('runtime', '06 Runtime and guest model'), ('floating_point', '07 Floating point'),
-    ('os_hle', '08 OS reimplementation (HLE)'), ('gpu', '09 GPU: NVN replay and shaders'),
+    ('os_hle', '08 OS reimplementation (HLE)'), ('gpu', '09 GPU and shaders'),
     ('hooks_mods', '10 Hooks, patches and mods'), ('build_cache', '11 Build, caching and PGO'),
     ('testing', '12 Testing and verification'), ('distribution', '13 Distribution and launcher')]
 IDX = {s: i for i, (s, _) in enumerate(STAGES)}
 FILE_STAGE = {'00': 'overview', '01': 'loading', '02': 'discovery', '03': 'semantics', '04': 'ir_passes',
               '05': 'codegen', '06': 'runtime', '07': 'floating_point', '08': 'os_hle', '09': 'gpu',
               '10': 'hooks_mods', '11': 'build_cache', '12': 'testing', '13': 'distribution', '14': 'overview',
-              '15': 'runtime', '16': 'gpu', '17': 'semantics', '18': 'loading'}
+              '15': 'runtime', '16': 'gpu', '17': 'semantics', '18': 'loading'}   # (19+: each project note spans stages)
+PROJECTS = {'reference': 'reference recompiler (AArch64 / Switch 2 -> x86-64, LLVM, Vulkan)',
+            'n64recomp': 'N64Recomp (MIPS / N64 -> C)', 'xenonrecomp': 'XenonRecomp (PowerPC / Xbox 360 -> C++)',
+            'ps2recomp': 'PS2Recomp (MIPS R5900 / PS2 -> C++)', 'frameworks': 'recompilation frameworks and other consoles',
+            'binary_lifters': 'general binary lifters (remill, rev.ng, ...)'}
 # (the prompt the semantic cache is keyed by: this repo's own spec, so a cached extraction is reused only for it)
 SPEC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extract_spec.md')
 TOKENS = int(os.environ.get('EXTRACT_TOKENS', '0'))
+
+
+# (one problem named two ways by agents that worked independently: the first id is merged into the second)
+ALIASES = {'concept_big_endian_guest': 'concept_big_endian_memory', 'concept_mips_delay_slots': 'concept_delay_slots',
+           'concept_vector_units': 'concept_vector_unit'}
+
+
+def normalise(d):
+    """A chunk's ids through ALIASES, and every source_file as the note's file name (the repo-relative path)."""
+    a = lambda i: ALIASES.get(i, i)
+    for n in d['nodes']:
+        n['id'] = a(n['id'])
+    for e in d['edges']:
+        e['source'], e['target'] = a(e['source']), a(e['target'])
+    for h in d.get('hyperedges', []):
+        h['nodes'] = [a(x) for x in h['nodes']]
+    for x in d['nodes'] + d['edges'] + d.get('hyperedges', []):
+        if x.get('source_file'):
+            x['source_file'] = Path(str(x['source_file']).replace('\\', '/')).name
+    d['edges'] = [e for e in d['edges'] if e['source'] != e['target']]   # (an alias can make a self-loop)
+    return d
 
 
 def file_stage(src):
@@ -37,7 +62,7 @@ def main():
     nodes, edges, hyper = {}, [], []
     chunks = sorted(glob.glob('graphify-out/.graphify_chunk_*.json'))
     for c in chunks:
-        d = json.loads(Path(c).read_text(encoding='utf-8'))
+        d = normalise(json.loads(Path(c).read_text(encoding='utf-8')))
         for n in d['nodes']:
             if n.get('stage') not in IDX:
                 n['stage'] = file_stage(n.get('source_file'))
@@ -64,11 +89,23 @@ def main():
         if i:
             edges.append({'source': 'stage_' + STAGES[i - 1][0], 'target': 'stage_' + s, 'relation': 'feeds_into',
                           'confidence': 'EXTRACTED', 'confidence_score': 1.0, 'source_file': None, 'weight': 1.0})
+    # the second axis: a hub per recompiler (a canonical concept is `general`, the reference recompiler's own `reference`)
     for n in list(nodes.values()):
-        if n.get('kind') != 'stage':
-            edges.append({'source': n['id'], 'target': 'stage_' + n['stage'], 'relation': 'part_of',
-                          'confidence': 'EXTRACTED', 'confidence_score': 1.0, 'source_file': n.get('source_file'),
-                          'weight': 0.5})
+        if n.get('kind') == 'stage':
+            continue
+        n.setdefault('project', 'general' if n['id'].startswith('concept_') else 'reference')
+        edges.append({'source': n['id'], 'target': 'stage_' + n['stage'], 'relation': 'part_of',
+                      'confidence': 'EXTRACTED', 'confidence_score': 1.0, 'source_file': n.get('source_file'),
+                      'weight': 0.5})
+        if n['project'] != 'general':
+            hub = 'project_' + n['project']
+            if hub not in nodes:
+                nodes[hub] = {'id': hub, 'label': PROJECTS.get(n['project'], n['project']), 'file_type': 'concept',
+                              'stage': 'overview', 'kind': 'project', 'project': n['project'], 'source_file': None,
+                              'source_location': None,
+                              'rationale': f"The {PROJECTS.get(n['project'], n['project'])}: every node it describes links here (part_of)."}
+            edges.append({'source': n['id'], 'target': hub, 'relation': 'part_of', 'confidence': 'EXTRACTED',
+                          'confidence_score': 1.0, 'source_file': n.get('source_file'), 'weight': 0.5})
     ex = {'nodes': list(nodes.values()), 'edges': edges, 'hyperedges': hyper, 'input_tokens': TOKENS, 'output_tokens': 0}
     Path('graphify-out/.graphify_extract.json').write_text(json.dumps(ex, ensure_ascii=False), encoding='utf-8')
     G = build_from_json(ex, root='.', directed=False)
